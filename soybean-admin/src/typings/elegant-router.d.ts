@@ -36,6 +36,9 @@ declare module "@elegant-router/types" {
     "404": "/404";
     "500": "/500";
     "about": "/about";
+    "access": "/access";
+    "access_device": "/access/device";
+    "access_record": "/access/record";
     "alova": "/alova";
     "alova_request": "/alova/request";
     "alova_scenes": "/alova/scenes";
@@ -57,6 +60,7 @@ declare module "@elegant-router/types" {
     "iframe-page": "/iframe-page/:url";
     "login": "/login/:module(pwd-login|code-login|register|reset-pwd|bind-wechat)?";
     "manage": "/manage";
+    "manage_dict": "/manage/dict";
     "manage_menu": "/manage/menu";
     "manage_role": "/manage/role";
     "manage_user": "/manage/user";
@@ -150,6 +154,7 @@ declare module "@elegant-router/types" {
     | "404"
     | "500"
     | "about"
+    | "access"
     | "alova"
     | "employee"
     | "function"
@@ -185,6 +190,8 @@ declare module "@elegant-router/types" {
     | "iframe-page"
     | "login"
     | "about"
+    | "access_device"
+    | "access_record"
     | "alova_request"
     | "alova_scenes"
     | "employee_card"
@@ -199,6 +206,7 @@ declare module "@elegant-router/types" {
     | "function_tab"
     | "function_toggle-auth"
     | "home"
+    | "manage_dict"
     | "manage_menu"
     | "manage_role"
     | "manage_user-detail"

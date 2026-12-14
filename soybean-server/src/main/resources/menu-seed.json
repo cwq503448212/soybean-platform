@@ -111,7 +111,7 @@
     "icon": "mdi:file-document-multiple-outline",
     "iconType": "1",
     "i18nKey": "route.document",
-    "order": 2,
+    "order": 5,
     "status": "1",
     "constant": false,
     "keepAlive": false,
@@ -461,7 +461,7 @@
     "icon": "fluent:book-information-24-regular",
     "iconType": "1",
     "i18nKey": "route.about",
-    "order": 10,
+    "order": 6,
     "status": "1",
     "constant": false,
     "keepAlive": false,
@@ -813,7 +813,7 @@
     "icon": "mdi:monitor-dashboard",
     "iconType": "1",
     "i18nKey": "route.home",
-    "order": 1,
+    "order": -1,
     "status": "1",
     "constant": false,
     "keepAlive": false,
@@ -888,7 +888,7 @@
     "icon": "carbon:cloud-service-management",
     "iconType": "1",
     "i18nKey": "route.manage",
-    "order": 9,
+    "order": 0,
     "status": "1",
     "constant": false,
     "keepAlive": false,
@@ -902,6 +902,44 @@
       "R_ADMIN"
     ],
     "buttons": []
+  },
+  {
+    "parentRouteName": "manage",
+    "menuType": "2",
+    "menuName": "字典管理",
+    "routeName": "manage_dict",
+    "routePath": "/manage/dict",
+    "component": "view.manage_dict",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "mdi:book-alphabet",
+    "iconType": "1",
+    "i18nKey": "route.manage_dict",
+    "order": 4,
+    "status": "1",
+    "constant": false,
+    "keepAlive": true,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": [
+      {
+        "code": "dict:add",
+        "desc": "新增字典"
+      },
+      {
+        "code": "dict:edit",
+        "desc": "编辑字典"
+      },
+      {
+        "code": "dict:delete",
+        "desc": "删除字典"
+      }
+    ]
   },
   {
     "parentRouteName": "manage",
@@ -2037,7 +2075,7 @@
     "icon": "mdi:account-group-outline",
     "iconType": "1",
     "i18nKey": "route.employee",
-    "order": 8,
+    "order": 1,
     "status": "1",
     "constant": false,
     "keepAlive": false,
@@ -2150,5 +2188,102 @@
     "queryJson": null,
     "roles": ["R_ADMIN"],
     "buttons": []
+  },
+  {
+    "parentRouteName": null,
+    "menuType": "1",
+    "menuName": "门禁管理",
+    "routeName": "access",
+    "routePath": "/access",
+    "component": "layout.base",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "mdi:door-closed-lock",
+    "iconType": "1",
+    "i18nKey": "route.access",
+    "order": 2,
+    "status": "1",
+    "constant": false,
+    "keepAlive": false,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": []
+  },
+  {
+    "parentRouteName": "access",
+    "menuType": "2",
+    "menuName": "门禁管理",
+    "routeName": "access_device",
+    "routePath": "/access/device",
+    "component": "view.access_device",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "mdi:door-closed-lock",
+    "iconType": "1",
+    "i18nKey": "route.access_device",
+    "order": 0,
+    "status": "1",
+    "constant": false,
+    "keepAlive": true,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": [
+      {
+        "code": "access:add",
+        "desc": "新增门禁"
+      },
+      {
+        "code": "access:edit",
+        "desc": "编辑门禁"
+      },
+      {
+        "code": "access:delete",
+        "desc": "删除门禁"
+      }
+    ]
+  },
+  {
+    "parentRouteName": "access",
+    "menuType": "2",
+    "menuName": "门禁记录",
+    "routeName": "access_record",
+    "routePath": "/access/record",
+    "component": "view.access_record",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "mdi:history",
+    "iconType": "1",
+    "i18nKey": "route.access_record",
+    "order": 1,
+    "status": "1",
+    "constant": false,
+    "keepAlive": true,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": [
+      {
+        "code": "access_record:add",
+        "desc": "新增打卡记录"
+      },
+      {
+        "code": "access_record:delete",
+        "desc": "删除打卡记录"
+      }
+    ]
   }
 ]

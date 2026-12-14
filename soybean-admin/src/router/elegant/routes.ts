@@ -51,6 +51,35 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
+    name: 'access',
+    path: '/access',
+    component: 'layout.base',
+    meta: {
+      title: 'access',
+      i18nKey: 'route.access'
+    },
+    children: [
+      {
+        name: 'access_device',
+        path: '/access/device',
+        component: 'view.access_device',
+        meta: {
+          title: 'access_device',
+          i18nKey: 'route.access_device'
+        }
+      },
+      {
+        name: 'access_record',
+        path: '/access/record',
+        component: 'view.access_record',
+        meta: {
+          title: 'access_record',
+          i18nKey: 'route.access_record'
+        }
+      }
+    ]
+  },
+  {
     name: 'alova',
     path: '/alova',
     component: 'layout.base',
@@ -288,6 +317,19 @@ export const generatedRoutes: GeneratedRoute[] = [
       roles: ['R_ADMIN']
     },
     children: [
+      {
+        name: 'manage_dict',
+        path: '/manage/dict',
+        component: 'view.manage_dict',
+        meta: {
+          title: 'manage_dict',
+          i18nKey: 'route.manage_dict',
+          icon: 'mdi:book-alphabet',
+          order: 4,
+          roles: ['R_ADMIN'],
+          keepAlive: true
+        }
+      },
       {
         name: 'manage_menu',
         path: '/manage/menu',

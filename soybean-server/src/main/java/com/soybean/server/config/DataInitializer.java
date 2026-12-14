@@ -5,7 +5,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.soybean.server.common.PasswordUtil;
 import com.soybean.server.common.UserContext;
 import com.soybean.server.dto.MenuButtonForm;
+import com.soybean.server.entity.SysAccessDevice;
 import com.soybean.server.entity.SysDepartment;
+import com.soybean.server.entity.SysDict;
 import com.soybean.server.entity.SysMenu;
 import com.soybean.server.entity.SysMenuButton;
 import com.soybean.server.entity.SysRole;
@@ -13,6 +15,8 @@ import com.soybean.server.entity.SysRoleButton;
 import com.soybean.server.entity.SysRoleMenu;
 import com.soybean.server.entity.SysUser;
 import com.soybean.server.repository.SysDepartmentRepository;
+import com.soybean.server.repository.SysDictRepository;
+import com.soybean.server.repository.SysAccessDeviceRepository;
 import com.soybean.server.repository.SysMenuButtonRepository;
 import com.soybean.server.repository.SysMenuRepository;
 import com.soybean.server.repository.SysRoleButtonRepository;
@@ -40,6 +44,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
@@ -74,6 +79,10 @@ public class DataInitializer implements CommandLineRunner {
 
     private final SysDepartmentRepository departmentRepository;
 
+    private final SysAccessDeviceRepository accessDeviceRepository;
+
+    private final SysDictRepository dictRepository;
+
     private final ObjectMapper objectMapper;
 
     @Override
@@ -89,6 +98,8 @@ public class DataInitializer implements CommandLineRunner {
         ensureUser("User", "普通用户", userRole);
 
         seedDepartments();
+        seedAccessDevices();
+        seedDicts();
 
         List<MenuSeed> seeds = loadMenuSeeds();
         if (seeds.isEmpty()) {
@@ -164,6 +175,65 @@ public class DataInitializer implements CommandLineRunner {
         log.info("init department: {} ({})", name, code);
 
         return departmentRepository.save(department);
+    }
+
+    /**
+     * 初始化演示门禁设备（仅在门禁表为空时执行）
+     */
+    private void seedAccessDevices() {
+        if (accessDeviceRepository.count() > 0) {
+            return;
+        }
+
+        createAccessDevice("东门门禁", "园区东门");
+        createAccessDevice("西门门禁", "园区西门");
+    }
+
+    private void createAccessDevice(String name, String location) {
+        SysAccessDevice device = new SysAccessDevice();
+        device.setDeviceId(UUID.randomUUID().toString());
+        device.setName(name);
+        device.setLocation(location);
+        device.setStatus(RoleService.STATUS_ENABLED);
+        device.setCreateBy(UserContext.SYSTEM_OPERATOR);
+        device.setCreateTime(LocalDateTime.now());
+
+        log.info("init access device: {} ({})", name, device.getDeviceId());
+
+        accessDeviceRepository.save(device);
+    }
+
+    /**
+     * 初始化示例字典树（仅在字典表为空时执行）
+     */
+    private void seedDicts() {
+        if (dictRepository.count() > 0) {
+            return;
+        }
+
+        SysDict gender = createDict("性别", 0L, "gender", null, 0);
+        createDict("男", gender.getId(), null, "1", 0);
+        createDict("女", gender.getId(), null, "2", 1);
+
+        SysDict status = createDict("状态", 0L, "status", null, 1);
+        createDict("启用", status.getId(), null, "1", 0);
+        createDict("禁用", status.getId(), null, "2", 1);
+    }
+
+    private SysDict createDict(String name, Long parentId, String code, String value, int order) {
+        SysDict dict = new SysDict();
+        dict.setParentId(parentId);
+        dict.setName(name);
+        dict.setCode(code);
+        dict.setValue(value);
+        dict.setOrder(order);
+        dict.setStatus(RoleService.STATUS_ENABLED);
+        dict.setCreateBy(UserContext.SYSTEM_OPERATOR);
+        dict.setCreateTime(LocalDateTime.now());
+
+        log.info("init dict: {} ({})", name, code);
+
+        return dictRepository.save(dict);
     }
 
     private List<MenuSeed> loadMenuSeeds() {

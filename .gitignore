@@ -1,0 +1,47 @@
+# ---------- 依赖 ----------
+node_modules/
+.pnpm-store/
+
+# ---------- 构建输出 ----------
+dist/
+dist-ssr/
+target/
+*.jar
+*.class
+*.war
+
+# ---------- 缓存 / 临时文件 ----------
+.turbo/
+.cache/
+.vite/
+.vite-hooks/
+*.tsbuildinfo
+.eslintcache
+coverage/
+.nyc_output/
+
+# ---------- 日志 ----------
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------- IDE / 系统文件 ----------
+.vscode/settings.json
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+*.suo
+.DS_Store
+Thumbs.db
+*.sw?
+
+# ---------- 本地环境覆盖 ----------
+*.local
+.env.local
+.env.*.local
+soybean-admin/build/

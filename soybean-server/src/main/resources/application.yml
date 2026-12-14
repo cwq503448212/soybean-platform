@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: soybean-server
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/soybean?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: 'r*=KY*#gCK>D:bA'
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+soybean:
+  token:
+    # 生产环境请替换为自己的密钥
+    secret: soybean-admin-server-hmac-secret-2026
+    # 访问令牌有效期（分钟）
+    access-ttl-minutes: 120
+    # 刷新令牌有效期（天）
+    refresh-ttl-days: 7
+
+logging:
+  level:
+    com.soybean.server: info

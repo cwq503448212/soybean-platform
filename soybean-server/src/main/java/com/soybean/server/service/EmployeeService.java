@@ -6,7 +6,9 @@ import com.soybean.server.common.ResultCode;
 import com.soybean.server.common.UserContext;
 import com.soybean.server.dto.EmployeeForm;
 import com.soybean.server.dto.EmployeeVO;
+import com.soybean.server.entity.SysDepartment;
 import com.soybean.server.entity.SysEmployee;
+import com.soybean.server.repository.SysDepartmentRepository;
 import com.soybean.server.repository.SysEmployeeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -30,6 +32,8 @@ public class EmployeeService {
     private static final String STATUS_ACTIVE = "1";
 
     private final SysEmployeeRepository employeeRepository;
+
+    private final SysDepartmentRepository departmentRepository;
 
     @Transactional(readOnly = true)
     public PageResult<EmployeeVO> page(long current, long size, String keyword, String status) {
@@ -116,7 +120,18 @@ public class EmployeeService {
         employee.setIdcard(form.getIdcard());
         employee.setPhone(form.getPhone());
         employee.setEmail(form.getEmail());
-        employee.setDepartment(form.getDepartment());
+
+        if (form.getDepartmentId() == null) {
+            employee.setDepartmentId(null);
+            employee.setDepartment(null);
+        } else {
+            SysDepartment department = departmentRepository.findById(form.getDepartmentId())
+                    .orElseThrow(() -> new BusinessException(ResultCode.PARAM_ERROR, "所属部门不存在"));
+
+            employee.setDepartmentId(department.getId());
+            employee.setDepartment(department.getName());
+        }
+
         employee.setPosition(form.getPosition());
         employee.setHireDate(form.getHireDate());
         employee.setStatus(StringUtils.hasText(form.getStatus()) ? form.getStatus() : STATUS_ACTIVE);
@@ -133,6 +148,7 @@ public class EmployeeService {
         vo.setIdcard(employee.getIdcard());
         vo.setPhone(employee.getPhone());
         vo.setEmail(employee.getEmail());
+        vo.setDepartmentId(employee.getDepartmentId());
         vo.setDepartment(employee.getDepartment());
         vo.setPosition(employee.getPosition());
         vo.setHireDate(employee.getHireDate());

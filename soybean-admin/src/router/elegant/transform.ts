@@ -187,6 +187,7 @@ const routeMap: RouteMap = {
   "alova_scenes": "/alova/scenes",
   "employee": "/employee",
   "employee_card": "/employee/card",
+  "employee_department": "/employee/department",
   "employee_manage": "/employee/manage",
   "function": "/function",
   "function_hide-child": "/function/hide-child",

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
-import type { SelectOption } from 'naive-ui';
-import { fetchAddEmployee, fetchUpdateEmployee } from '@/service/api';
+import { computed, onMounted, ref, watch } from 'vue';
+import type { SelectOption, TreeSelectOption } from 'naive-ui';
+import { fetchAddEmployee, fetchGetDepartmentTree, fetchUpdateEmployee } from '@/service/api';
 import { $t } from '@/locales';
 import { useFormRules, useNaiveForm } from '@/hooks/common/form';
 
@@ -43,6 +43,25 @@ const statusOptions: SelectOption[] = [
   { label: '无效', value: '2' }
 ];
 
+/** department tree options */
+const departmentOptions = ref<TreeSelectOption[]>([]);
+
+function toDepartmentOptions(nodes: Api.SystemManage.Department[]): TreeSelectOption[] {
+  return nodes.map(node => ({
+    label: node.name,
+    key: node.id,
+    children: node.children && node.children.length > 0 ? toDepartmentOptions(node.children) : undefined
+  }));
+}
+
+async function loadDepartments() {
+  const { data, error } = await fetchGetDepartmentTree();
+
+  if (error) return;
+
+  departmentOptions.value = toDepartmentOptions(data || []);
+}
+
 type Model = Api.SystemManage.EmployeeForm;
 
 const model = ref(createDefaultModel());
@@ -56,7 +75,7 @@ function createDefaultModel(): Model {
     idcard: '',
     phone: '',
     email: '',
-    department: '',
+    departmentId: null,
     position: '',
     hireDate: null,
     status: '1',
@@ -84,7 +103,7 @@ function handleInitModel() {
 
   if (props.operateType !== 'edit' || !props.rowData) return;
 
-  const { code, name, sex, age, idcard, phone, email, department, position, hireDate, status, remark } = props.rowData;
+  const { code, name, sex, age, idcard, phone, email, departmentId, position, hireDate, status, remark } = props.rowData;
 
   Object.assign(model.value, {
     code,
@@ -94,7 +113,7 @@ function handleInitModel() {
     idcard,
     phone,
     email,
-    department,
+    departmentId,
     position,
     hireDate,
     status,
@@ -131,6 +150,9 @@ watch(visible, () => {
     restoreValidation();
   }
 });
+
+onMounted(loadDepartments);
+
 </script>
 
 <template>
@@ -161,8 +183,14 @@ watch(visible, () => {
           <NFormItemGi span="24 m:12" label="邮箱" path="email">
             <NInput v-model:value="model.email" placeholder="请输入邮箱" />
           </NFormItemGi>
-          <NFormItemGi span="24 m:12" label="部门" path="department">
-            <NInput v-model:value="model.department" placeholder="请输入部门" />
+          <NFormItemGi span="24 m:12" label="部门" path="departmentId">
+            <NTreeSelect
+              v-model:value="model.departmentId"
+              :options="departmentOptions"
+              placeholder="请选择部门"
+              clearable
+              class="w-full"
+            />
           </NFormItemGi>
           <NFormItemGi span="24 m:12" label="职位" path="position">
             <NInput v-model:value="model.position" placeholder="请输入职位" />

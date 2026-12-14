@@ -103,6 +103,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'employee_department',
+        path: '/employee/department',
+        component: 'view.employee_department',
+        meta: {
+          title: 'employee_department',
+          i18nKey: 'route.employee_department'
+        }
+      },
+      {
         name: 'employee_manage',
         path: '/employee/manage',
         component: 'view.employee_manage',

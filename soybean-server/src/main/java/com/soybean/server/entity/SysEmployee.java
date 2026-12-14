@@ -49,6 +49,11 @@ public class SysEmployee {
     @Column(name = "email", length = 100)
     private String email;
 
+    /** 所属部门 id，指向 sys_department */
+    @Column(name = "department_id")
+    private Long departmentId;
+
+    /** 所属部门名称，保存时由 departmentId 联动写入 */
     @Column(name = "department", length = 50)
     private String department;
 

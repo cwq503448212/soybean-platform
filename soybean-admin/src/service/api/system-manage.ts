@@ -135,9 +135,64 @@ export function fetchBatchDeleteEmployee(ids: number[]) {
   });
 }
 
-/** add role */
-export function fetchAddRole(data: Api.SystemManage.RoleForm) {
+/** get department tree */
+export function fetchGetDepartmentTree() {
+  return request<Api.SystemManage.Department[]>({
+    url: '/systemManage/getDepartmentTree',
+    method: 'get'
+  });
+}
+
+/** add department */
+export function fetchAddDepartment(data: Api.SystemManage.DepartmentForm) {
   return request({
+    url: '/systemManage/addDepartment',
+    method: 'post',
+    data
+  });
+}
+
+/**
+ * update department
+ *
+ * @param id department id
+ * @param data department form
+ */
+export function fetchUpdateDepartment(id: number, data: Api.SystemManage.DepartmentForm) {
+  return request({
+    url: `/systemManage/updateDepartment/${id}`,
+    method: 'put',
+    data
+  });
+}
+
+/**
+ * delete department
+ *
+ * @param id department id
+ */
+export function fetchDeleteDepartment(id: number) {
+  return request({
+    url: `/systemManage/deleteDepartment/${id}`,
+    method: 'delete'
+  });
+}
+
+/**
+ * batch delete department
+ *
+ * @param ids department ids
+ */
+export function fetchBatchDeleteDepartment(ids: number[]) {
+  return request({
+    url: '/systemManage/batchDeleteDepartment',
+    method: 'post',
+    data: ids
+  });
+}
+
+/** add role */
+export function fetchAddRole(data: Api.SystemManage.RoleForm) {  return request({
     url: '/systemManage/addRole',
     method: 'post',
     data

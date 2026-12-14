@@ -5,12 +5,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.soybean.server.common.PasswordUtil;
 import com.soybean.server.common.UserContext;
 import com.soybean.server.dto.MenuButtonForm;
+import com.soybean.server.entity.SysDepartment;
 import com.soybean.server.entity.SysMenu;
 import com.soybean.server.entity.SysMenuButton;
 import com.soybean.server.entity.SysRole;
 import com.soybean.server.entity.SysRoleButton;
 import com.soybean.server.entity.SysRoleMenu;
 import com.soybean.server.entity.SysUser;
+import com.soybean.server.repository.SysDepartmentRepository;
 import com.soybean.server.repository.SysMenuButtonRepository;
 import com.soybean.server.repository.SysMenuRepository;
 import com.soybean.server.repository.SysRoleButtonRepository;
@@ -70,6 +72,8 @@ public class DataInitializer implements CommandLineRunner {
 
     private final SysRoleButtonRepository roleButtonRepository;
 
+    private final SysDepartmentRepository departmentRepository;
+
     private final ObjectMapper objectMapper;
 
     @Override
@@ -83,6 +87,8 @@ public class DataInitializer implements CommandLineRunner {
         ensureUser("Super", "超级管理员", superRole);
         ensureUser("Admin", "管理员", adminRole);
         ensureUser("User", "普通用户", userRole);
+
+        seedDepartments();
 
         List<MenuSeed> seeds = loadMenuSeeds();
         if (seeds.isEmpty()) {
@@ -128,6 +134,36 @@ public class DataInitializer implements CommandLineRunner {
         log.info("init user: {} / {}", userName, DEFAULT_PASSWORD);
 
         userRepository.save(user);
+    }
+
+    /**
+     * 初始化部门树（仅在部门表为空时执行）
+     */
+    private void seedDepartments() {
+        if (departmentRepository.count() > 0) {
+            return;
+        }
+
+        SysDepartment root = createDepartment("总公司", 0L, "HQ", 0);
+        createDepartment("技术部", root.getId(), "TECH", 1);
+        createDepartment("人事部", root.getId(), "HR", 2);
+        createDepartment("财务部", root.getId(), "FIN", 3);
+        createDepartment("市场部", root.getId(), "MKT", 4);
+    }
+
+    private SysDepartment createDepartment(String name, Long parentId, String code, int order) {
+        SysDepartment department = new SysDepartment();
+        department.setName(name);
+        department.setParentId(parentId);
+        department.setCode(code);
+        department.setOrder(order);
+        department.setStatus(RoleService.STATUS_ENABLED);
+        department.setCreateBy(UserContext.SYSTEM_OPERATOR);
+        department.setCreateTime(LocalDateTime.now());
+
+        log.info("init department: {} ({})", name, code);
+
+        return departmentRepository.save(department);
     }
 
     private List<MenuSeed> loadMenuSeeds() {
@@ -308,10 +344,6 @@ public class DataInitializer implements CommandLineRunner {
                 .collect(Collectors.toMap(SysRole::getRoleCode, role -> role, (a, b) -> a));
 
         for (MenuSeed seed : createdSeeds) {
-            if (seed.getRoles() == null || seed.getRoles().isEmpty()) {
-                continue;
-            }
-
             SysMenu menu = menuRepository.findByRouteName(seed.getRouteName()).orElse(null);
             if (menu == null) {
                 continue;
@@ -321,24 +353,48 @@ public class DataInitializer implements CommandLineRunner {
                     .map(SysMenuButton::getId)
                     .collect(Collectors.toList());
 
+            // 超级管理员始终拥有新增菜单与按钮，避免增量导入后权限缺失
+            SysRole superRole = roleByCode.get(SUPER_ROLE_CODE);
+            if (superRole != null) {
+                grantMenuIfAbsent(superRole.getId(), menu.getId());
+                grantButtonsIfAbsent(superRole.getId(), menuButtonIds);
+            }
+
+            if (seed.getRoles() == null || seed.getRoles().isEmpty()) {
+                continue;
+            }
+
             for (String roleCode : seed.getRoles()) {
                 SysRole role = roleByCode.get(roleCode);
                 if (role == null) {
                     continue;
                 }
 
-                Set<Long> grantedMenuIds = new LinkedHashSet<>(roleMenuRepository.findMenuIdsByRoleId(role.getId()));
-                if (grantedMenuIds.add(menu.getId())) {
-                    grantMenus(role.getId(), Collections.singleton(menu.getId()));
-                }
-
-                Set<Long> grantedButtonIds = new LinkedHashSet<>(roleButtonRepository.findButtonIdsByRoleId(role.getId()));
-                List<Long> newButtonIds = menuButtonIds.stream()
-                        .filter(grantedButtonIds::add)
-                        .collect(Collectors.toList());
-                grantButtons(role.getId(), newButtonIds);
+                grantMenuIfAbsent(role.getId(), menu.getId());
+                grantButtonsIfAbsent(role.getId(), menuButtonIds);
             }
         }
+    }
+
+    private void grantMenuIfAbsent(Long roleId, Long menuId) {
+        if (roleMenuRepository.findMenuIdsByRoleId(roleId).contains(menuId)) {
+            return;
+        }
+
+        grantMenus(roleId, Collections.singleton(menuId));
+    }
+
+    private void grantButtonsIfAbsent(Long roleId, List<Long> buttonIds) {
+        if (buttonIds.isEmpty()) {
+            return;
+        }
+
+        Set<Long> granted = new LinkedHashSet<>(roleButtonRepository.findButtonIdsByRoleId(roleId));
+        List<Long> newButtonIds = buttonIds.stream()
+                .filter(granted::add)
+                .collect(Collectors.toList());
+
+        grantButtons(roleId, newButtonIds);
     }
 
     private Set<Long> withAncestors(Set<Long> menuIds, List<SysMenu> menus) {

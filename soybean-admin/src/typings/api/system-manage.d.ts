@@ -97,7 +97,9 @@ declare namespace Api {
       phone: string;
       /** employee email */
       email: string;
-      /** employee department */
+      /** department id */
+      departmentId: number | null;
+      /** employee department name */
       department: string;
       /** employee position */
       position: string;
@@ -130,11 +132,37 @@ declare namespace Api {
       | 'idcard'
       | 'phone'
       | 'email'
-      | 'department'
+      | 'departmentId'
       | 'position'
       | 'hireDate'
       | 'status'
       | 'remark'
+    >;
+
+    /** department tree node */
+    type Department = Common.CommonRecord<{
+      /** parent department id, 0 means root */
+      parentId: number;
+      /** department name */
+      name: string;
+      /** department code */
+      code: string;
+      /** department leader */
+      leader: string;
+      /** department phone */
+      phone: string;
+      /** department order */
+      order: number;
+      /** department remark */
+      remark: string;
+      /** children departments */
+      children?: Department[] | null;
+    }>;
+
+    /** department form of add / edit */
+    type DepartmentForm = Pick<
+      Department,
+      'parentId' | 'name' | 'code' | 'leader' | 'phone' | 'order' | 'status' | 'remark'
     >;
 
     /**

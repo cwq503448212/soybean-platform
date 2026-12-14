@@ -41,6 +41,7 @@ declare module "@elegant-router/types" {
     "alova_scenes": "/alova/scenes";
     "employee": "/employee";
     "employee_card": "/employee/card";
+    "employee_department": "/employee/department";
     "employee_manage": "/employee/manage";
     "function": "/function";
     "function_hide-child": "/function/hide-child";
@@ -187,6 +188,7 @@ declare module "@elegant-router/types" {
     | "alova_request"
     | "alova_scenes"
     | "employee_card"
+    | "employee_department"
     | "employee_manage"
     | "function_hide-child_one"
     | "function_hide-child_three"

@@ -13,6 +13,8 @@ public interface SysEmployeeRepository extends JpaRepository<SysEmployee, Long> 
 
     boolean existsByCodeAndIdNot(String code, Long id);
 
+    boolean existsByDepartmentId(Long departmentId);
+
     @Query("select e from SysEmployee e where "
             + "(:keyword is null or :keyword = '' or e.name like concat('%', :keyword, '%') "
             + "or e.code like concat('%', :keyword, '%') "

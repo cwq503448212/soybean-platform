@@ -25,7 +25,8 @@ public class EmployeeForm {
 
     private String email;
 
-    private String department;
+    /** 所属部门 id */
+    private Long departmentId;
 
     private String position;
 

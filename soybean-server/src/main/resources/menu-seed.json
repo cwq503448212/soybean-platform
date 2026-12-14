@@ -2053,6 +2053,44 @@
   {
     "parentRouteName": "employee",
     "menuType": "2",
+    "menuName": "部门管理",
+    "routeName": "employee_department",
+    "routePath": "/employee/department",
+    "component": "view.employee_department",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "mdi:sitemap-outline",
+    "iconType": "1",
+    "i18nKey": "route.employee_department",
+    "order": 0,
+    "status": "1",
+    "constant": false,
+    "keepAlive": true,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": [
+      {
+        "code": "department:add",
+        "desc": "新增部门"
+      },
+      {
+        "code": "department:edit",
+        "desc": "编辑部门"
+      },
+      {
+        "code": "department:delete",
+        "desc": "删除部门"
+      }
+    ]
+  },
+  {
+    "parentRouteName": "employee",
+    "menuType": "2",
     "menuName": "员工管理",
     "routeName": "employee_manage",
     "routePath": "/employee/manage",

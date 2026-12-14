@@ -27,6 +27,10 @@ public class EmployeeVO {
 
     private String email;
 
+    /** 所属部门 id */
+    private Long departmentId;
+
+    /** 所属部门名称 */
     private String department;
 
     private String position;

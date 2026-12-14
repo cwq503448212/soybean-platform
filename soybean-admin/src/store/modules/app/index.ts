@@ -72,7 +72,9 @@ export const useAppStore = defineStore(SetupStoreId.App, () => {
   function updateDocumentTitleByLocale() {
     const { i18nKey, title } = router.currentRoute.value.meta;
 
-    const documentTitle = i18nKey ? $t(i18nKey) : title;
+    const pageTitle = i18nKey ? $t(i18nKey) : title;
+
+    const documentTitle = pageTitle ? `${import.meta.env.VITE_APP_TITLE} - ${pageTitle}` : import.meta.env.VITE_APP_TITLE;
 
     useTitle(documentTitle);
   }

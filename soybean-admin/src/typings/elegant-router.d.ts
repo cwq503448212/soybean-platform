@@ -42,6 +42,9 @@ declare module "@elegant-router/types" {
     "alova": "/alova";
     "alova_request": "/alova/request";
     "alova_scenes": "/alova/scenes";
+    "drug": "/drug";
+    "drug_category": "/drug/category";
+    "drug_list": "/drug/list";
     "employee": "/employee";
     "employee_card": "/employee/card";
     "employee_department": "/employee/department";
@@ -156,6 +159,7 @@ declare module "@elegant-router/types" {
     | "about"
     | "access"
     | "alova"
+    | "drug"
     | "employee"
     | "function"
     | "home"
@@ -194,6 +198,8 @@ declare module "@elegant-router/types" {
     | "access_record"
     | "alova_request"
     | "alova_scenes"
+    | "drug_category"
+    | "drug_list"
     | "employee_card"
     | "employee_department"
     | "employee_manage"

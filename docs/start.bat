@@ -1,9 +1,9 @@
 @echo off
 setlocal
-title SoybeanAdmin dev startup
+title Tiantai Hospital Smart Platform dev startup
 
 rem ==========================================================
-rem  SoybeanAdmin startup script
+rem  Tiantai Hospital Smart Platform startup script
 rem  backend : http://localhost:8080
 rem  frontend: http://localhost:9527
 rem ==========================================================
@@ -16,7 +16,7 @@ set "JAVA_EXE=D:\soft\java13\bin\java.exe"
 set "JAR_FILE=%SERVER_DIR%\target\soybean-server-1.0.0.jar"
 
 echo ==========================================================
-echo   SoybeanAdmin startup
+echo   Tiantai Hospital Smart Platform startup
 echo   backend : http://localhost:8080
 echo   frontend: http://localhost:9527
 echo   accounts: Super / Admin / User  (password 123456)

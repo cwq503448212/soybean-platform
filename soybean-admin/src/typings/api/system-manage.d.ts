@@ -420,5 +420,100 @@ declare namespace Api {
       roleId: number;
       buttonIds: number[];
     };
+
+    /** drug category tree node */
+    type DrugCategory = Common.CommonRecord<{
+      /** parent category id, 0 means root */
+      parentId: number;
+      /** category name */
+      name: string;
+      /** category code, globally unique */
+      code: string | null;
+      /** category order */
+      order: number;
+      /** category remark */
+      remark: string;
+      /** children categories */
+      children?: DrugCategory[] | null;
+    }>;
+
+    /** drug category form of add / edit */
+    type DrugCategoryForm = Pick<DrugCategory, 'parentId' | 'name' | 'code' | 'order' | 'status' | 'remark'>;
+
+    /**
+     * drug prescription type
+     *
+     * - "1": prescription drug
+     * - "2": over-the-counter drug
+     */
+    type DrugPrescriptionType = '1' | '2';
+
+    /** drug */
+    type Drug = Common.CommonRecord<{
+      /** drug code, unique */
+      drugCode: string;
+      /** drug name */
+      name: string;
+      /** common name */
+      commonName: string;
+      /** category id */
+      categoryId: number | null;
+      /** category name */
+      category: string;
+      /** dosage form */
+      dosageForm: string;
+      /** specification */
+      spec: string;
+      /** unit */
+      unit: string;
+      /** manufacturer */
+      manufacturer: string;
+      /** approval number, unique */
+      approvalNo: string | null;
+      /** prescription type */
+      prescriptionType: DrugPrescriptionType | null;
+      /** reference price */
+      price: number | null;
+      /** drug remark */
+      remark: string;
+    }>;
+
+    /** drug search params */
+    type DrugSearchParams = CommonType.RecordNullable<
+      {
+        /** keyword of drug code, name, common name or manufacturer */
+        keyword: string;
+        /** category id */
+        categoryId: number;
+        /** prescription type */
+        prescriptionType: Api.SystemManage.DrugPrescriptionType;
+        /** drug status */
+        status: Api.Common.EnableStatus;
+      } & CommonSearchParams
+    >;
+
+    /** drug list */
+    type DrugList = Common.PaginatingQueryRecord<Drug>;
+
+    /** drug form of add / edit */
+    type DrugForm = Pick<
+      Drug,
+      | 'drugCode'
+      | 'name'
+      | 'commonName'
+      | 'categoryId'
+      | 'spec'
+      | 'manufacturer'
+      | 'approvalNo'
+      | 'prescriptionType'
+      | 'price'
+      | 'status'
+      | 'remark'
+    > & {
+      /** dosage form, null means not set */
+      dosageForm: string | null;
+      /** unit, null means not set */
+      unit: string | null;
+    };
   }
 }

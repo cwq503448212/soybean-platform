@@ -47,7 +47,7 @@ const isWatermarkTextVisible = computed(
         type="text"
         size="small"
         class="w-120px"
-        placeholder="SoybeanAdmin"
+        placeholder="天台中医院智慧平台"
       />
     </SettingItem>
   </TransitionGroup>

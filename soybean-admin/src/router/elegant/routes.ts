@@ -114,6 +114,35 @@ export const generatedRoutes: GeneratedRoute[] = [
     ]
   },
   {
+    name: 'drug',
+    path: '/drug',
+    component: 'layout.base',
+    meta: {
+      title: 'drug',
+      i18nKey: 'route.drug'
+    },
+    children: [
+      {
+        name: 'drug_category',
+        path: '/drug/category',
+        component: 'view.drug_category',
+        meta: {
+          title: 'drug_category',
+          i18nKey: 'route.drug_category'
+        }
+      },
+      {
+        name: 'drug_list',
+        path: '/drug/list',
+        component: 'view.drug_list',
+        meta: {
+          title: 'drug_list',
+          i18nKey: 'route.drug_list'
+        }
+      }
+    ]
+  },
+  {
     name: 'employee',
     path: '/employee',
     component: 'layout.base',

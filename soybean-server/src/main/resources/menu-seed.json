@@ -2285,5 +2285,106 @@
         "desc": "删除打卡记录"
       }
     ]
+  },
+  {
+    "parentRouteName": null,
+    "menuType": "1",
+    "menuName": "药品管理",
+    "routeName": "drug",
+    "routePath": "/drug",
+    "component": "layout.base",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "mdi:pill",
+    "iconType": "1",
+    "i18nKey": "route.drug",
+    "order": 3,
+    "status": "1",
+    "constant": false,
+    "keepAlive": false,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": []
+  },
+  {
+    "parentRouteName": "drug",
+    "menuType": "2",
+    "menuName": "药品档案",
+    "routeName": "drug_list",
+    "routePath": "/drug/list",
+    "component": "view.drug_list",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "mdi:pill",
+    "iconType": "1",
+    "i18nKey": "route.drug_list",
+    "order": 0,
+    "status": "1",
+    "constant": false,
+    "keepAlive": true,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": [
+      {
+        "code": "drug:add",
+        "desc": "新增药品"
+      },
+      {
+        "code": "drug:edit",
+        "desc": "编辑药品"
+      },
+      {
+        "code": "drug:delete",
+        "desc": "删除药品"
+      }
+    ]
+  },
+  {
+    "parentRouteName": "drug",
+    "menuType": "2",
+    "menuName": "药品分类",
+    "routeName": "drug_category",
+    "routePath": "/drug/category",
+    "component": "view.drug_category",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "mdi:shape-outline",
+    "iconType": "1",
+    "i18nKey": "route.drug_category",
+    "order": 1,
+    "status": "1",
+    "constant": false,
+    "keepAlive": true,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": [
+      {
+        "code": "drug_category:add",
+        "desc": "新增药品分类"
+      },
+      {
+        "code": "drug_category:edit",
+        "desc": "编辑药品分类"
+      },
+      {
+        "code": "drug_category:delete",
+        "desc": "删除药品分类"
+      }
+    ]
   }
 ]

@@ -8,6 +8,7 @@ import com.soybean.server.dto.MenuButtonForm;
 import com.soybean.server.entity.SysAccessDevice;
 import com.soybean.server.entity.SysDepartment;
 import com.soybean.server.entity.SysDict;
+import com.soybean.server.entity.SysDrugCategory;
 import com.soybean.server.entity.SysMenu;
 import com.soybean.server.entity.SysMenuButton;
 import com.soybean.server.entity.SysRole;
@@ -16,6 +17,7 @@ import com.soybean.server.entity.SysRoleMenu;
 import com.soybean.server.entity.SysUser;
 import com.soybean.server.repository.SysDepartmentRepository;
 import com.soybean.server.repository.SysDictRepository;
+import com.soybean.server.repository.SysDrugCategoryRepository;
 import com.soybean.server.repository.SysAccessDeviceRepository;
 import com.soybean.server.repository.SysMenuButtonRepository;
 import com.soybean.server.repository.SysMenuRepository;
@@ -83,6 +85,8 @@ public class DataInitializer implements CommandLineRunner {
 
     private final SysDictRepository dictRepository;
 
+    private final SysDrugCategoryRepository drugCategoryRepository;
+
     private final ObjectMapper objectMapper;
 
     @Override
@@ -100,6 +104,7 @@ public class DataInitializer implements CommandLineRunner {
         seedDepartments();
         seedAccessDevices();
         seedDicts();
+        seedDrugCategories();
 
         List<MenuSeed> seeds = loadMenuSeeds();
         if (seeds.isEmpty()) {
@@ -234,6 +239,38 @@ public class DataInitializer implements CommandLineRunner {
         log.info("init dict: {} ({})", name, code);
 
         return dictRepository.save(dict);
+    }
+
+    /**
+     * 初始化药品分类（仅在药品分类表为空时执行）
+     */
+    private void seedDrugCategories() {
+        if (drugCategoryRepository.count() > 0) {
+            return;
+        }
+
+        createDrugCategory("抗生素", "ATB", 0);
+        createDrugCategory("解热镇痛", "ANALGESIC", 1);
+        createDrugCategory("感冒用药", "COLD", 2);
+        createDrugCategory("消化系统", "DIGESTIVE", 3);
+        createDrugCategory("心血管", "CARDIO", 4);
+        createDrugCategory("外用消毒", "EXTERNAL", 5);
+        createDrugCategory("急救药品", "EMERGENCY", 6);
+    }
+
+    private SysDrugCategory createDrugCategory(String name, String code, int order) {
+        SysDrugCategory category = new SysDrugCategory();
+        category.setParentId(0L);
+        category.setName(name);
+        category.setCode(code);
+        category.setOrder(order);
+        category.setStatus(RoleService.STATUS_ENABLED);
+        category.setCreateBy(UserContext.SYSTEM_OPERATOR);
+        category.setCreateTime(LocalDateTime.now());
+
+        log.info("init drug category: {} ({})", name, code);
+
+        return drugCategoryRepository.save(category);
     }
 
     private List<MenuSeed> loadMenuSeeds() {

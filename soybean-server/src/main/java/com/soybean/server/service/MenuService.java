@@ -60,9 +60,6 @@ public class MenuService {
 
     public static final String STATUS_ENABLED = "1";
 
-    /** 超级管理员角色编码，拥有全部菜单 */
-    public static final String SUPER_ROLE = "R_SUPER";
-
     public static final String DEFAULT_HOME = "home";
 
     private static final String MENU_TYPE_DIRECTORY = "1";
@@ -473,23 +470,20 @@ public class MenuService {
     @Transactional(readOnly = true)
     public List<String> userButtonCodes(SysUser user) {
         Set<Long> roleIds = user.getRoles().stream().map(SysRole::getId).collect(Collectors.toSet());
-        boolean superRole = user.getRoles().stream().anyMatch(role -> SUPER_ROLE.equals(role.getRoleCode()));
-
-        List<SysMenuButton> buttons;
-        if (superRole) {
-            buttons = buttonRepository.findAll();
-        } else {
-            if (roleIds.isEmpty()) {
-                return new ArrayList<>();
-            }
-            List<Long> buttonIds = roleButtonRepository.findButtonIdsByRoleIdIn(roleIds);
-            if (buttonIds.isEmpty()) {
-                return new ArrayList<>();
-            }
-            buttons = buttonRepository.findByIdIn(buttonIds);
+        if (roleIds.isEmpty()) {
+            return new ArrayList<>();
         }
 
-        return buttons.stream().map(SysMenuButton::getCode).distinct().sorted().collect(Collectors.toList());
+        List<Long> buttonIds = roleButtonRepository.findButtonIdsByRoleIdIn(roleIds);
+        if (buttonIds.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        return buttonRepository.findByIdIn(buttonIds).stream()
+                .map(SysMenuButton::getCode)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
     }
 
     // ==================== 动态路由 ====================
@@ -536,12 +530,6 @@ public class MenuService {
 
     private Set<Long> resolveGrantedMenuIds(SysUser user, List<SysMenu> menus) {
         Set<Long> grantedIds = new HashSet<>();
-
-        boolean superRole = user.getRoles().stream().anyMatch(role -> SUPER_ROLE.equals(role.getRoleCode()));
-        if (superRole) {
-            menus.forEach(menu -> grantedIds.add(menu.getId()));
-            return grantedIds;
-        }
 
         List<Long> roleIds = user.getRoles().stream().map(SysRole::getId).collect(Collectors.toList());
         if (!roleIds.isEmpty()) {

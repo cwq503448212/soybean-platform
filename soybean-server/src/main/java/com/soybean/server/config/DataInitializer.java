@@ -89,8 +89,8 @@ public class DataInitializer implements CommandLineRunner {
             return;
         }
 
-        seedMenus(seeds);
-        seedAuthorizations(seeds, superRole, adminRole, userRole);
+        List<MenuSeed> createdSeeds = seedMenus(seeds);
+        seedAuthorizations(seeds, superRole, adminRole, userRole, createdSeeds);
     }
 
     private SysRole ensureRole(String roleName, String roleCode, String roleDesc) {
@@ -149,8 +149,14 @@ public class DataInitializer implements CommandLineRunner {
         }
     }
 
-    private void seedMenus(List<MenuSeed> seeds) {
+    /**
+     * 导入菜单种子，已存在的按路由名称跳过
+     *
+     * @return 本次新插入的菜单种子
+     */
+    private List<MenuSeed> seedMenus(List<MenuSeed> seeds) {
         Map<String, Long> idByRoute = new HashMap<>();
+        List<MenuSeed> createdSeeds = new ArrayList<>();
 
         for (MenuSeed seed : seeds) {
             SysMenu menu = menuRepository.findByRouteName(seed.getRouteName()).orElse(null);
@@ -183,6 +189,8 @@ public class DataInitializer implements CommandLineRunner {
 
                 menu = menuRepository.save(menu);
 
+                createdSeeds.add(seed);
+
                 log.info("init menu: {} ({})", seed.getRouteName(), seed.getMenuName());
             }
 
@@ -212,6 +220,8 @@ public class DataInitializer implements CommandLineRunner {
             menu.setUpdateTime(LocalDateTime.now());
             menuRepository.save(menu);
         }
+
+        return createdSeeds;
     }
 
     private void seedButtons(Long menuId, List<MenuButtonForm> buttons) {
@@ -243,7 +253,8 @@ public class DataInitializer implements CommandLineRunner {
      *   <li>R_USER：未限定角色的公共页面</li>
      * </ul>
      */
-    private void seedAuthorizations(List<MenuSeed> seeds, SysRole superRole, SysRole adminRole, SysRole userRole) {
+    private void seedAuthorizations(List<MenuSeed> seeds, SysRole superRole, SysRole adminRole, SysRole userRole,
+                                    List<MenuSeed> createdSeeds) {
         List<SysMenu> menus = menuRepository.findAll();
         Map<Long, String> routeNameByMenuId = new HashMap<>();
 
@@ -272,6 +283,9 @@ public class DataInitializer implements CommandLineRunner {
                     .map(SysMenu::getId)
                     .collect(Collectors.toCollection(LinkedHashSet::new));
             grantMenus(userRole.getId(), withAncestors(userMenuIds, menus));
+        } else if (!createdSeeds.isEmpty()) {
+            // 历史库增量导入的新菜单，按种子声明的角色补授权
+            grantNewMenus(createdSeeds);
         }
 
         if (roleButtonRepository.count() == 0) {
@@ -284,6 +298,47 @@ public class DataInitializer implements CommandLineRunner {
         ensureHome(superRole, "home");
         ensureHome(adminRole, "manage_user");
         ensureHome(userRole, "home");
+    }
+
+    /**
+     * 增量授权：新增菜单按其种子声明的角色授权，并同步授权该菜单下的按钮
+     */
+    private void grantNewMenus(List<MenuSeed> createdSeeds) {
+        Map<String, SysRole> roleByCode = roleRepository.findAll().stream()
+                .collect(Collectors.toMap(SysRole::getRoleCode, role -> role, (a, b) -> a));
+
+        for (MenuSeed seed : createdSeeds) {
+            if (seed.getRoles() == null || seed.getRoles().isEmpty()) {
+                continue;
+            }
+
+            SysMenu menu = menuRepository.findByRouteName(seed.getRouteName()).orElse(null);
+            if (menu == null) {
+                continue;
+            }
+
+            List<Long> menuButtonIds = buttonRepository.findByMenuId(menu.getId()).stream()
+                    .map(SysMenuButton::getId)
+                    .collect(Collectors.toList());
+
+            for (String roleCode : seed.getRoles()) {
+                SysRole role = roleByCode.get(roleCode);
+                if (role == null) {
+                    continue;
+                }
+
+                Set<Long> grantedMenuIds = new LinkedHashSet<>(roleMenuRepository.findMenuIdsByRoleId(role.getId()));
+                if (grantedMenuIds.add(menu.getId())) {
+                    grantMenus(role.getId(), Collections.singleton(menu.getId()));
+                }
+
+                Set<Long> grantedButtonIds = new LinkedHashSet<>(roleButtonRepository.findButtonIdsByRoleId(role.getId()));
+                List<Long> newButtonIds = menuButtonIds.stream()
+                        .filter(grantedButtonIds::add)
+                        .collect(Collectors.toList());
+                grantButtons(role.getId(), newButtonIds);
+            }
+        }
     }
 
     private Set<Long> withAncestors(Set<Long> menuIds, List<SysMenu> menus) {

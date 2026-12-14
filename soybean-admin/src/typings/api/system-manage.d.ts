@@ -74,6 +74,70 @@ declare namespace Api {
     };
 
     /**
+     * employee sex
+     *
+     * - "1": "male"
+     * - "2": "female"
+     */
+    type EmployeeSex = '1' | '2';
+
+    /** employee */
+    type Employee = Common.CommonRecord<{
+      /** employee code, unique */
+      code: string;
+      /** employee name */
+      name: string;
+      /** employee sex */
+      sex: EmployeeSex | null;
+      /** employee age */
+      age: number | null;
+      /** employee id card */
+      idcard: string;
+      /** employee phone */
+      phone: string;
+      /** employee email */
+      email: string;
+      /** employee department */
+      department: string;
+      /** employee position */
+      position: string;
+      /** employee hire date, format: yyyy-MM-dd */
+      hireDate: string | null;
+      /** employee remark */
+      remark: string;
+    }>;
+
+    /** employee search params */
+    type EmployeeSearchParams = CommonType.RecordNullable<
+      {
+        /** keyword of employee code, name or phone */
+        keyword: string;
+        /** employee status */
+        status: Api.Common.EnableStatus;
+      } & CommonSearchParams
+    >;
+
+    /** employee list */
+    type EmployeeList = Common.PaginatingQueryRecord<Employee>;
+
+    /** employee form of add / edit */
+    type EmployeeForm = Pick<
+      Employee,
+      | 'code'
+      | 'name'
+      | 'sex'
+      | 'age'
+      | 'idcard'
+      | 'phone'
+      | 'email'
+      | 'department'
+      | 'position'
+      | 'hireDate'
+      | 'status'
+      | 'remark'
+    >;
+
+    /**
      * menu type
      *
      * - "1": directory

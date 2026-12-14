@@ -78,6 +78,63 @@ export function fetchBatchDeleteUser(ids: number[]) {
   });
 }
 
+/** get employee list */
+export function fetchGetEmployeeList(params?: Api.SystemManage.EmployeeSearchParams) {
+  return request<Api.SystemManage.EmployeeList>({
+    url: '/systemManage/getEmployeeList',
+    method: 'get',
+    params
+  });
+}
+
+/** add employee */
+export function fetchAddEmployee(data: Api.SystemManage.EmployeeForm) {
+  return request({
+    url: '/systemManage/addEmployee',
+    method: 'post',
+    data
+  });
+}
+
+/**
+ * update employee
+ *
+ * @param id employee id
+ * @param data employee form
+ */
+export function fetchUpdateEmployee(id: number, data: Api.SystemManage.EmployeeForm) {
+  return request({
+    url: `/systemManage/updateEmployee/${id}`,
+    method: 'put',
+    data
+  });
+}
+
+/**
+ * delete employee
+ *
+ * @param id employee id
+ */
+export function fetchDeleteEmployee(id: number) {
+  return request({
+    url: `/systemManage/deleteEmployee/${id}`,
+    method: 'delete'
+  });
+}
+
+/**
+ * batch delete employee
+ *
+ * @param ids employee ids
+ */
+export function fetchBatchDeleteEmployee(ids: number[]) {
+  return request({
+    url: '/systemManage/batchDeleteEmployee',
+    method: 'post',
+    data: ids
+  });
+}
+
 /** add role */
 export function fetchAddRole(data: Api.SystemManage.RoleForm) {
   return request({

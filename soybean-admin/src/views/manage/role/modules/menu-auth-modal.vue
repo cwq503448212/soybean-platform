@@ -57,6 +57,33 @@ const tree = computed(() => transformMenuTree(rawTree.value));
 
 const checks = shallowRef<number[]>([]);
 
+/**
+ * 父级菜单的勾选状态由子菜单决定：子菜单全选时自动勾选父级，
+ * 避免只取消父级、子菜单仍勾选导致菜单继续出现
+ */
+function expandChecks(ids: number[]): number[] {
+  const checkedIds = new Set(ids);
+
+  const walk = (nodes: Api.SystemManage.MenuTree[]) => {
+    for (const node of nodes) {
+      if (!node.children?.length) continue;
+
+      walk(node.children);
+
+      const allChecked = node.children.every(child => checkedIds.has(child.id));
+      if (allChecked) {
+        checkedIds.add(node.id);
+      } else {
+        checkedIds.delete(node.id);
+      }
+    }
+  };
+
+  walk(rawTree.value);
+
+  return [...checkedIds];
+}
+
 const loading = shallowRef(false);
 
 async function getAuth() {
@@ -102,10 +129,10 @@ async function handleSubmit() {
   closeModal();
 }
 
-function init() {
-  getAuth();
-  getPages();
-  getTree();
+async function init() {
+  await Promise.all([getAuth(), getPages(), getTree()]);
+
+  checks.value = expandChecks(checks.value);
 }
 
 watch(visible, val => {
@@ -126,6 +153,7 @@ watch(visible, val => {
       :data="tree"
       key-field="id"
       checkable
+      cascade
       expand-on-click
       virtual-scroll
       block-line

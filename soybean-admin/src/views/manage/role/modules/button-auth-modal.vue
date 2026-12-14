@@ -42,6 +42,30 @@ const tree = computed(() => transformButtonTree(rawTree.value));
 
 const checks = shallowRef<number[]>([]);
 
+/** 分组节点在分组内按钮全选时自动勾选，保持与菜单树一致的级联表现 */
+function expandChecks(ids: number[]): number[] {
+  const checkedIds = new Set(ids);
+
+  const walk = (nodes: Api.SystemManage.ButtonTree[]) => {
+    for (const node of nodes) {
+      if (!node.children?.length) continue;
+
+      walk(node.children);
+
+      const allChecked = node.children.every(child => checkedIds.has(child.id));
+      if (allChecked) {
+        checkedIds.add(node.id);
+      } else {
+        checkedIds.delete(node.id);
+      }
+    }
+  };
+
+  walk(rawTree.value);
+
+  return [...checkedIds];
+}
+
 const loading = shallowRef(false);
 
 async function getAllButtons() {
@@ -77,9 +101,10 @@ async function handleSubmit() {
   closeModal();
 }
 
-function init() {
-  getAllButtons();
-  getChecks();
+async function init() {
+  await Promise.all([getAllButtons(), getChecks()]);
+
+  checks.value = expandChecks(checks.value);
 }
 
 watch(visible, val => {
@@ -97,6 +122,7 @@ watch(visible, val => {
       key-field="id"
       block-line
       checkable
+      cascade
       expand-on-click
       virtual-scroll
       class="h-280px"

@@ -2024,5 +2024,93 @@
     "queryJson": null,
     "roles": [],
     "buttons": []
+  },
+  {
+    "parentRouteName": null,
+    "menuType": "1",
+    "menuName": "员工管理",
+    "routeName": "employee",
+    "routePath": "/employee",
+    "component": "layout.base",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "mdi:account-group-outline",
+    "iconType": "1",
+    "i18nKey": "route.employee",
+    "order": 8,
+    "status": "1",
+    "constant": false,
+    "keepAlive": false,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": []
+  },
+  {
+    "parentRouteName": "employee",
+    "menuType": "2",
+    "menuName": "员工管理",
+    "routeName": "employee_manage",
+    "routePath": "/employee/manage",
+    "component": "view.employee_manage",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "",
+    "iconType": "1",
+    "i18nKey": "route.employee_manage",
+    "order": 1,
+    "status": "1",
+    "constant": false,
+    "keepAlive": true,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": [
+      {
+        "code": "employee:add",
+        "desc": "新增员工"
+      },
+      {
+        "code": "employee:edit",
+        "desc": "编辑员工"
+      },
+      {
+        "code": "employee:delete",
+        "desc": "删除员工"
+      }
+    ]
+  },
+  {
+    "parentRouteName": "employee",
+    "menuType": "2",
+    "menuName": "员工卡管理",
+    "routeName": "employee_card",
+    "routePath": "/employee/card",
+    "component": "view.employee_card",
+    "redirectJson": null,
+    "propsJson": null,
+    "icon": "mdi:card-account-details-outline",
+    "iconType": "1",
+    "i18nKey": "route.employee_card",
+    "order": 2,
+    "status": "1",
+    "constant": false,
+    "keepAlive": true,
+    "hideInMenu": false,
+    "activeMenu": null,
+    "multiTab": false,
+    "fixedIndexInTab": null,
+    "href": null,
+    "queryJson": null,
+    "roles": ["R_ADMIN"],
+    "buttons": []
   }
 ]

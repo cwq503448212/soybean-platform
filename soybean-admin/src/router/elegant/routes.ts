@@ -85,6 +85,35 @@ export const generatedRoutes: GeneratedRoute[] = [
     ]
   },
   {
+    name: 'employee',
+    path: '/employee',
+    component: 'layout.base',
+    meta: {
+      title: 'employee',
+      i18nKey: 'route.employee'
+    },
+    children: [
+      {
+        name: 'employee_card',
+        path: '/employee/card',
+        component: 'view.employee_card',
+        meta: {
+          title: 'employee_card',
+          i18nKey: 'route.employee_card'
+        }
+      },
+      {
+        name: 'employee_manage',
+        path: '/employee/manage',
+        component: 'view.employee_manage',
+        meta: {
+          title: 'employee_manage',
+          i18nKey: 'route.employee_manage'
+        }
+      }
+    ]
+  },
+  {
     name: 'function',
     path: '/function',
     component: 'layout.base',
